@@ -1,5 +1,6 @@
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { cerrarSesion, obtenerSesion } from '../data/usuariosService'
+import { cerrarSesionApi } from '../api/authApi'
 
 const TODOS = ['ADMINISTRADOR', 'VENDEDOR']
 const SOLO_ADMIN = ['ADMINISTRADOR']
@@ -20,7 +21,12 @@ export default function AdminLayout() {
     const sesion = obtenerSesion()
     const visibles = enlaces.filter((e) => e.roles.includes(sesion?.rol))
 
-    const salir = () => {
+       const salir = async () => {
+        try {
+            await cerrarSesionApi() // el backend revoca el token
+        } catch {
+            // si falla (por ejemplo, el token ya venció), igual se cierra la sesión local
+        }
         cerrarSesion()
         navigate('/login')
     }
