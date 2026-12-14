@@ -64,6 +64,8 @@ export default function Nosotros() {
       <hr className="my-5" />
       <section className="my-5">
   
+  
+  
 <h2 className="mb-3">Conoce más sobre los vinilos</h2>
   
 <div className="ratio ratio-16x9">
