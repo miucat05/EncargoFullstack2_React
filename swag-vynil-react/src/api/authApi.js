@@ -19,3 +19,7 @@ export function registroApi(datos) {
 export function renovarApi() {
   return apiFetch('/api/v1/auth/refresh', { method: 'POST' })
 }
+
+export function cerrarSesionApi() {
+  return apiFetch('/api/v1/auth/logout', { method: 'POST' })
+}

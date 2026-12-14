@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react'
-import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useCarrito } from '../context/CarritoContext'
 import { listarCategoriasApi } from '../api/categoriasApi'
 import { formatoPrecio } from '../utils/formato'
+import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom'
+import { obtenerSesion, cerrarSesion } from '../data/usuariosService'
+import { cerrarSesionApi } from '../api/authApi'
 
 function EnlaceNav({ to, end, children }) {
     return (
@@ -19,6 +21,22 @@ function Navbar() {
     const { total } = useCarrito()
     const [texto, setTexto] = useState('')
     const [categorias, setCategorias] = useState([])
+
+    // useLocation hace que la barra se vuelva a dibujar al cambiar de página,
+    // así lee la sesión otra vez después del login o del logout
+    useLocation()
+    const sesion = obtenerSesion()
+    const esPanel = sesion && (sesion.rol === 'ADMINISTRADOR' || sesion.rol === 'VENDEDOR')
+
+    const salir = async () => {
+        try {
+            await cerrarSesionApi() // el backend revoca el token (lista negra)
+        } catch {
+            // si el token ya venció, igual se cierra la sesión local
+        }
+        cerrarSesion()          // borra la sesión de localStorage
+        navigate('/')
+    }
 
     // las categorías del menú vienen de la API
     useEffect(() => {
@@ -109,10 +127,24 @@ function Navbar() {
                         🛒 Carrito {formatoPrecio(total)}
                     </Link>
 
-                    <div className="d-flex gap-2">
-                        <Link className="btn btn-outline-primary btn-sm" to="/login">Iniciar sesión</Link>
-                        <Link className="btn btn-primary btn-sm" to="/registro">Crear cuenta</Link>
-                    </div>
+                   {sesion ? (
+    <div className="d-flex align-items-center gap-2">
+        <span className="navbar-text small">
+            Hola, <strong>{sesion.nombre}</strong>
+        </span>
+        {esPanel && (
+            <Link className="btn btn-outline-secondary btn-sm" to="/admin">Panel</Link>
+        )}
+        <button type="button" className="btn btn-outline-danger btn-sm" onClick={salir}>
+            Cerrar sesión
+        </button>
+    </div>
+) : (
+    <div className="d-flex gap-2">
+        <Link className="btn btn-outline-primary btn-sm" to="/login">Iniciar sesión</Link>
+        <Link className="btn btn-primary btn-sm" to="/registro">Crear cuenta</Link>
+    </div>
+)}
                 </div>
             </div>
         </nav>

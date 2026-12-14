@@ -5,11 +5,8 @@ module.exports = function (config) {
     basePath: '',
     frameworks: ['jasmine', 'webpack'],
     files: ['src/**/*.spec.js', 'src/**/*.spec.jsx'],
-    preprocessors: {
-      'src/**/*.spec.js': ['webpack'],
-      'src/**/*.spec.jsx': ['webpack'],
-    },
-
+    preprocessors: {'src/**/*.spec.js': ['webpack'],
+                    'src/**/*.spec.jsx': ['webpack'],},
     webpack: {
       mode: 'development',
       devtool: 'inline-source-map',
