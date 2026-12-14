@@ -25,29 +25,38 @@ describe('validarCorreo', () => {
 })
 
 describe('validarContrasena', () => {
-  it('acepta contraseñas entre 4 y 10 caracteres', () => {
+  it('acepta contraseñas entre 4 y 72 caracteres', () => {
     expect(validarContrasena('abcd')).toBe('')
-    expect(validarContrasena('1234567890')).toBe('')
+    expect(validarContrasena('una-clave-bastante-larga-123')).toBe('')
+    expect(validarContrasena('a'.repeat(72))).toBe('')
   })
 
   it('rechaza una contraseña vacía', () => {
     expect(validarContrasena('')).not.toBe('')
   })
 
-  it('rechaza contraseñas menores a 4 o mayores a 10 caracteres', () => {
+  it('rechaza contraseñas menores a 4 o mayores a 72 caracteres', () => {
     expect(validarContrasena('abc')).not.toBe('')
-    expect(validarContrasena('12345678901')).not.toBe('')
+    expect(validarContrasena('a'.repeat(73))).not.toBe('')
   })
 })
 
 describe('validarRun', () => {
-  it('acepta RUN de 7 u 8 dígitos con dígito verificador', () => {
-    expect(validarRun('1234567-0')).toBe('')
-    expect(validarRun('12.345.678-K')).toBe('')
+  it('acepta RUN con dígito verificador correcto, con o sin puntos y guión', () => {
+    expect(validarRun('221231236')).toBe('')
+    expect(validarRun('22.123.123-6')).toBe('')
+    expect(validarRun('7777777-6')).toBe('')
   })
 
-  it('acepta la k minúscula', () => {
-    expect(validarRun('12345678-k')).toBe('')
+  it('acepta verificador K (mayúscula o minúscula) y 0', () => {
+    expect(validarRun('10000013-K')).toBe('')
+    expect(validarRun('10000013-k')).toBe('')
+    expect(validarRun('10000004-0')).toBe('')
+  })
+
+  it('rechaza un dígito verificador incorrecto', () => {
+    expect(validarRun('221231239')).not.toBe('')
+    expect(validarRun('12345678-9')).not.toBe('')
   })
 
   it('rechaza formatos incorrectos', () => {
