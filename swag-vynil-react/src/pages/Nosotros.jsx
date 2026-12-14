@@ -62,28 +62,20 @@ export default function Nosotros() {
       </section>
 
       <hr className="my-5" />
+
       <section className="my-5">
-  
-  
-  
-<h2 className="mb-3">Conoce más sobre los vinilos</h2>
-  
-<div className="ratio ratio-16x9">
-    
-<iframe
-      
-src="https://www.youtube.com/embed/8W-Wirx7pyI"
-      
-title="Video sobre vinilos"
-      
-allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-      
-allowFullScreen
-    
-></iframe>
-  
-</div>
-</section>
+        <h2 className="mb-3 text-center">Conoce más sobre los vinilos</h2>
+        <div className="mx-auto" style={{ maxWidth: '560px' }}>
+          <div className="ratio ratio-16x9">
+            <iframe
+              src="https://www.youtube.com/embed/8W-Wirx7pyI"
+              title="Video sobre vinilos"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            ></iframe>
+          </div>
+        </div>
+      </section>
 
       <section>
         <div className="text-center mb-5">
