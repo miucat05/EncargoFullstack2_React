@@ -40,7 +40,9 @@ import { renovarSesionSiCorresponde } from './api/renovacion'
 function LayoutTienda() {
   return (
     <>
-      <Navbar />
+      <header>
+        <Navbar />
+      </header>
       <Outlet />
       <Footer />
     </>
