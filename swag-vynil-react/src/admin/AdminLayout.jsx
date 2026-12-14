@@ -54,9 +54,19 @@ export default function AdminLayout() {
                 </button>
             </aside>
 
-            <main className="flex-grow-1 p-4 bg-body-tertiary">
-                <Outlet />
-            </main>
+                        <div className="flex-grow-1 d-flex flex-column">
+                <header className="bg-white border-bottom px-4 py-3 d-flex justify-content-between align-items-center">
+                    <span className="fw-semibold">Panel de administración</span>
+                    <span className="small text-muted">
+                        Hola, <strong>{sesion?.nombre}</strong>
+                        <span className="badge text-bg-secondary ms-2">{sesion?.tipo}</span>
+                    </span>
+                </header>
+
+                <main className="flex-grow-1 p-4 bg-body-tertiary">
+                    <Outlet />
+                </main>
+            </div>
         </div>
     )
 }
